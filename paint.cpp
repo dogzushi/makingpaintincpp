@@ -15,6 +15,24 @@ void onlyBrush(Picture& img, int px, int py, int r, int g, int b) {
     }
 }
 
+void grey(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int red = img.pic[y][x][0];
+            int blue = img.pic[y][x][1];
+            int green = img.pic[y][x][2];
+            int gray = (red + blue + green) / 3;
+            img.pic[y][x][0] = gray;
+            img.pic[y][x][1] = gray;
+            img.pic[y][x][2] = gray;
+            x++;
+        }
+        y++;
+    }
+}
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -38,6 +56,10 @@ int main() {
             close_display();   
         }
 
+        if (is_key_pressed('G')) {
+            grey(img);
+            cout << "Well look what you did. ur screen is gray!";
+        };
      
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
