@@ -47,6 +47,20 @@ void red(Picture& img) {
     };
 };
 
+void resetBoard(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] =0;
+            img.pic[y][x][1] = 0;
+            img.pic[y][x][2] = 0;
+            x++;
+        }
+        y++;
+    };
+};
+
 
 void tint(Picture& img, int r, int g, int b) {
     int y = 0;
@@ -216,6 +230,11 @@ int main() {
         if (is_key_pressed('C')) {
             circle(img, PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
             cout << "circle from platonic heaven";
+        }
+
+        if (is_key_pressed(256)) {
+            resetBoard(img);
+            cout << "i dont have to close the board again and again now" << endl;
         }
 
         if (is_mouse_left_pressed()) {
