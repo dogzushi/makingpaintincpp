@@ -44,9 +44,23 @@ void red(Picture& img) {
             x++;
         }
         y++;
+    };
+};
+
+
+void tint(Picture& img, int r, int g, int b) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = (img.pic[y][x][0] + r) / 2;
+            img.pic[y][x][1] = (img.pic[y][x][1] + g) / 2;
+            img.pic[y][x][2] = (img.pic[y][x][2] + b) / 2;
+            x++;
+        }
+        y++;
     }
 }
-
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -63,6 +77,7 @@ int main() {
         y++;
     }
 
+
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {
@@ -78,6 +93,11 @@ int main() {
         if (is_key_pressed('R')) {
             red(img);
             cout << "blood bath " << endl;
+        }
+
+        if (is_key_pressed('T')) {
+            tint(img, 0, 0, 255);
+            cout << "did u accidently wear colored sunglasses? " << endl;
         }
      
         if (is_mouse_left_pressed()) {
