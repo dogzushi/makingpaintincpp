@@ -62,7 +62,34 @@ void tint(Picture& img, int r, int g, int b) {
     }
 }
 
-void line() {
+void line(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
+    int dx = x2 - x1;
+    int dy = y2 - y1;
+    int steps = dx;
+    if (steps < 0) {
+        steps = -(steps);
+    }
+
+    int stepsY = dy;
+    if (stepsY < 0) {
+        stepsY = -(stepsY);
+    }
+  
+    if (stepsY> steps) {
+        steps = stepsY;
+    }
+    if (steps == 0) {
+        onlyBrush(img, x1, y1, r, g, b);
+        return;
+    }
+    int i = 0;
+    while (i <= steps) {
+        int x = x1 + dx * i / steps;
+        int y = y1 + dy * i / steps;
+        onlyBrush(img, x, y ,r, g, b);
+        i++;
+    }
+
 
 }
 int main() {
@@ -84,6 +111,9 @@ int main() {
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
+    int PointX[3] = { 0,0,0 };
+    int PointY[3] = { 0,0,0 };
+
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();   
@@ -104,9 +134,7 @@ int main() {
             cout << "did u accidently wear colored sunglasses? " << endl;
         }
 
-        int PointX[3] = { 0,0,0 };
-        int PointY[3] = { 0,0,0 };
-
+      
         if (is_mouse_right_pressed()) {
             Position pos = get_mouse_pos();
             PointX[0] = PointX[1];
@@ -119,6 +147,10 @@ int main() {
             cout << "point here: " << pos.x << ", " << pos.y << " " << endl;
         }
      
+        if (is_key_pressed('L')) {
+            line(img, PointX[1], PointX[2],PointY[1], PointY[2], 255, 255 , 1);
+            cout << "heres a line, mother of all my shapes "<< endl;
+        }
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
