@@ -156,6 +156,41 @@ void circle(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
 
 }
 
+void arc(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
+    int hori = y1 - x1;
+    int verti = y2 - x2;
+
+    int pytho = (hori * hori) + (verti * verti);
+
+    int rd = 0;
+    int rd01 = (rd + 1) * (rd + 1);
+    while (rd01 <= pytho) {
+        rd++;
+        rd01 = (rd + 1) * (rd + 1);
+    }
+    if (rd == 0) {
+        onlyBrush(img, x1, x2, r, g, b);
+        return;
+    }
+
+    int out = rd * rd;
+    int in = (rd - 3) * (rd - 3);
+
+    int dy = -rd;
+    while (dy <= rd) {
+        int dx = -rd;
+        while (dx <= rd) {
+            int distance = (dx * dx) + (dy * dy);
+            int sameSide = (dx * hori) + (dy * verti);
+            if (distance <= out && distance > in && sameSide >= 0) {
+                onlyBrush(img, x1 + dx, x2 + dy, r, g, b);
+            }
+            dx++;
+        }
+        dy++;
+    }
+}
+
 
 int main() {
     img.W = 1000;
@@ -232,9 +267,14 @@ int main() {
             cout << "circle from platonic heaven";
         }
 
-        if (is_key_pressed(256)) {
+        if (is_key_pressed(256))  { //256 is escape
             resetBoard(img);
             cout << "i dont have to close the board again and again now" << endl;
+        }
+
+        if (is_key_pressed('H')) {
+            arc(img, PointX[1], PointY[1], PointX[2], PointY[2], 0, 0, 255);
+            cout << "imperfect circle which is half of its parent " << endl;
         }
 
         if (is_mouse_left_pressed()) {
