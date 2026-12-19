@@ -61,7 +61,6 @@ void resetBoard(Picture& img) {
     };
 };
 
-
 void tint(Picture& img, int r, int g, int b) {
     int y = 0;
     while (y < img.H) {
@@ -191,6 +190,29 @@ void arc(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
     }
 }
 
+int read_number(int number) {
+    int k = '0';
+    while (k <= '9') {
+        if (is_key_pressed(k)) {
+
+            if (number < 1000) {
+                number = number * 10 + (k - '0');
+            }
+           
+            cout << "Number: " << number << endl;
+
+            if (number > 1000) {
+                cout << "nah buddy. cant get u num abv 4 digits. nuh uh " << endl;
+            }
+        }
+        k++;
+    }
+    if (is_key_pressed(259)) {
+        number = number / 10;
+        cout << "Number: " << number << endl;
+    }
+    return number;
+}
 
 int main() {
     img.W = 1000;
@@ -214,6 +236,9 @@ int main() {
     int PointX[3] = { 0,0,0 };
     int PointY[3] = { 0,0,0 };
 
+    int readNum = 0;
+    int save = 0;
+
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();   
@@ -223,6 +248,16 @@ int main() {
             grey(img);
             cout << "Well look what you did misterman. ur screen is gray! " << endl;
         };
+        
+
+        readNum = read_number(readNum);
+        if (is_key_pressed(257)) {
+            if (readNum > 0) {
+                save= readNum;
+                cout << "Number set to " << save << endl;
+            }
+            save = 0;
+        }
 
         if (is_key_pressed('R')) {
             red(img);
@@ -264,7 +299,7 @@ int main() {
 
         if (is_key_pressed('C')) {
             circle(img, PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
-            cout << "circle from platonic heaven";
+            cout << "circle from platonic heaven " <<endl;
         }
 
         if (is_key_pressed(256))  { //256 is escape
