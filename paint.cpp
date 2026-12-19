@@ -106,6 +106,42 @@ void rect(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
     line(img, x1, x1, y2, x2, r, g, b);
 }
 
+void circle(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
+    int hori = y1 - x1;
+    int verti = y2 - x2;
+
+    int pytho = (hori * hori) + (verti * verti);
+
+    int rd = 0;
+    int rd01 = (rd + 1) * (rd + 1);
+    while (rd01 <= pytho) {
+        rd++;
+        rd01 = (rd + 1) * (rd + 1);
+    }
+    if (rd == 0) {
+        onlyBrush(img, x1, x2, r, g, b);
+        return;
+    }
+
+    int out = rd * rd;
+    int in = (rd - 3) * (rd - 3);
+
+    int dy = -rd;
+    while (dy <= rd) {
+        int dx = -rd;
+        while (dx <= rd) {
+            int distance = (dx * dx) + (dy * dy);
+            if (distance <= out && distance > in) {
+                onlyBrush(img, x1 + dx, x2 + dy, r, g, b);
+            }
+            dx++;
+        }
+        dy++;
+    }
+
+
+}
+
 
 int main() {
     img.W = 1000;
@@ -164,7 +200,7 @@ int main() {
      
         if (is_key_pressed('L')) {
             line(img, PointX[1], PointX[2],PointY[1], PointY[2], 255, 255 , 1);
-            cout << "heres a line, mother of all my shapes "<< endl;
+            cout << "heres a line, mother of all my shapes  "<< endl; 
         }
 
         if (is_key_pressed('P')) {
@@ -177,11 +213,17 @@ int main() {
             cout << "second child of line" << endl;
         }
 
+        if (is_key_pressed('C')) {
+            circle(img, PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
+            cout << "circle from platonic heaven";
+        }
+
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
+
 
         
         if (is_mouse_left_down()) {

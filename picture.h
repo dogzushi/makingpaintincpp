@@ -20,15 +20,15 @@ frame
 mirror
 text
 shape
-rectangle
-circle
-triangle
+rectangle hel yeh
+circle 
+triangle hel yeh
 arc
-line
-read_number
-tint
-grey
-red
+line hel yeh
+read_number 
+tint doney done
+grey doney done
+red doney done
 
 */
 #endif // PICTURE_H
