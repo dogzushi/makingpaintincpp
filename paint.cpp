@@ -61,6 +61,10 @@ void tint(Picture& img, int r, int g, int b) {
         y++;
     }
 }
+
+void line() {
+
+}
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -98,6 +102,21 @@ int main() {
         if (is_key_pressed('T')) {
             tint(img, 0, 0, 255);
             cout << "did u accidently wear colored sunglasses? " << endl;
+        }
+
+        int PointX[3] = { 0,0,0 };
+        int PointY[3] = { 0,0,0 };
+
+        if (is_mouse_right_pressed()) {
+            Position pos = get_mouse_pos();
+            PointX[0] = PointX[1];
+            PointX[1] = PointX[2];
+            PointX[2] = pos.x;
+            PointY[0] = PointY[1];
+            PointY[1] = PointY[2];
+            PointY[2] = pos.y;
+
+            cout << "point here: " << pos.x << ", " << pos.y << " " << endl;
         }
      
         if (is_mouse_left_pressed()) {
