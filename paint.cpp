@@ -33,6 +33,20 @@ void grey(Picture& img) {
     }
 }
 
+void red(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = 255;
+            img.pic[y][x][1] = 3;
+            img.pic[y][x][2] = 3;
+            x++;
+        }
+        y++;
+    }
+}
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -41,7 +55,7 @@ int main() {
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            img.pic[y][x][0] = 255;
+            img.pic[y][x][0] = 0;
             img.pic[y][x][1] = 0;
             img.pic[y][x][2] = 0;
             x++;
@@ -58,8 +72,13 @@ int main() {
 
         if (is_key_pressed('G')) {
             grey(img);
-            cout << "Well look what you did. ur screen is gray!";
+            cout << "Well look what you did misterman. ur screen is gray! " << endl;
         };
+
+        if (is_key_pressed('R')) {
+            red(img);
+            cout << "blood bath " << endl;
+        }
      
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
@@ -78,7 +97,7 @@ int main() {
                 while (dx <= 4) {
                     int px = pos.x + dx;
                     int py = pos.y + dy;
-                    onlyBrush(img, px, py, 255, 255, 0);
+                    onlyBrush(img, px, py, 0, 240, 2);
                     dx++;
                 }
                 dy++;
