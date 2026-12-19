@@ -98,6 +98,15 @@ void triangle(Picture& img, int x1, int x2, int y1, int y2, int z1, int z2, int 
     line(img, y1, z1, y2, z2, r, g, b);
     line(img, z1, x1, z2, x2, r, g, b);
 }
+
+void rect(Picture& img, int x1, int x2, int y1, int y2, int r, int g, int b) {
+    line(img, x1, y1, x2, x2, r, g, b);
+    line(img, y1, y1, x2, y2, r, g, b);
+    line(img, y1, x1, y2, y2, r, g, b);
+    line(img, x1, x1, y2, x2, r, g, b);
+}
+
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -162,6 +171,12 @@ int main() {
             triangle(img, PointX[0], PointY[0], PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
             cout << "first child of line" << endl;
         }
+
+        if (is_key_pressed('O')) {
+            rect(img, PointX[1], PointY[1], PointX[2], PointY[2], 255, 60, 67); 
+            cout << "second child of line" << endl;
+        }
+
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
