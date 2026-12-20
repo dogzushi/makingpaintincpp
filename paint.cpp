@@ -228,6 +228,12 @@ void border(Picture& img, int thicc, int r, int g, int b) {
     }
 }
 
+
+void frame(Picture& img, int thicc) {
+    int strip = thicc /4;
+    border(img, thicc, 255, 255, 255);
+    border(img, thicc - strip, 0,0, 255);
+}
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -329,6 +335,11 @@ int main() {
         if (is_key_pressed('B')) {
             border(img, save, 255, 255, 255);
             cout << "graphics 101 " << endl;
+        }
+
+        if (is_key_pressed('F')) {
+            frame(img, save );
+            cout << "fancier graphics 101 " << endl;
         }
 
         if (is_mouse_left_pressed()) {
