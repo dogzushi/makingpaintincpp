@@ -21,11 +21,11 @@ mirror
 text
 shape
 rectangle hel yeh
-circle 
+circle hel yeh
 triangle hel yeh
-arc
+arc done
 line hel yeh
-read_number 
+read_number doney done
 tint doney done
 grey doney done
 red doney done

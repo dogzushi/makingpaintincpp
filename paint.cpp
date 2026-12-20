@@ -201,7 +201,7 @@ int read_number(int number) {
            
             cout << "Number: " << number << endl;
 
-            if (number > 1000) {
+            if (number > 9999) {
                 cout << "nah buddy. cant get u num abv 4 digits. nuh uh " << endl;
             }
         }
@@ -212,6 +212,20 @@ int read_number(int number) {
         cout << "Number: " << number << endl;
     }
     return number;
+}
+
+void border(Picture& img, int thicc, int r, int g, int b) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            if(x < thicc || x >= img.W - thicc || y < thicc || y >= img.H - thicc){
+                onlyBrush(img, x, y, r, g, b);
+            }
+            x++;
+        }
+        y++;
+    }
 }
 
 int main() {
@@ -237,7 +251,7 @@ int main() {
     int PointY[3] = { 0,0,0 };
 
     int readNum = 0;
-    int save = 0;
+    int save = 5;
 
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
@@ -256,7 +270,7 @@ int main() {
                 save= readNum;
                 cout << "Number set to " << save << endl;
             }
-            save = 0;
+            readNum = 0;
         }
 
         if (is_key_pressed('R')) {
@@ -310,6 +324,11 @@ int main() {
         if (is_key_pressed('H')) {
             arc(img, PointX[1], PointY[1], PointX[2], PointY[2], 0, 0, 255);
             cout << "imperfect circle which is half of its parent " << endl;
+        }
+
+        if (is_key_pressed('B')) {
+            border(img, save, 255, 255, 255);
+            cout << "graphics 101 " << endl;
         }
 
         if (is_mouse_left_pressed()) {
