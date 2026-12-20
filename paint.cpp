@@ -230,10 +230,36 @@ void border(Picture& img, int thicc, int r, int g, int b) {
 
 
 void frame(Picture& img, int thicc) {
-    int strip = thicc /4;
+    int strip = thicc /2;
     border(img, thicc, 255, 255, 255);
     border(img, thicc - strip, 0,0, 255);
 }
+
+
+void mirror(Picture& img){
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W / 2) {
+            int mirror = img.W - 1 - x; //0th pixel has a brother at 399 if the pic is 400;
+            int redCopy = img.pic[y][x][0];
+            int blueCopy = img.pic[y][x][1];
+            int greenCopy = img.pic[y][x][2];
+
+            img.pic[y][x][0] = img.pic[y][mirror][0];
+            img.pic[y][x][1] = img.pic[y][mirror][1];
+            img.pic[y][x][2] = img.pic[y][mirror][2];
+
+            img.pic[y][mirror][0] = redCopy;
+            img.pic[y][mirror][1] = blueCopy;
+            img.pic[y][mirror][2] = greenCopy;
+
+            x++;
+        }
+        y++;
+    }
+}
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -340,6 +366,11 @@ int main() {
         if (is_key_pressed('F')) {
             frame(img, save );
             cout << "fancier graphics 101 " << endl;
+        }
+
+        if (is_key_pressed('M')) {
+            mirror(img);
+            cout << "the other " << endl;
         }
 
         if (is_mouse_left_pressed()) {

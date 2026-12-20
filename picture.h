@@ -15,8 +15,8 @@ Must implement the following functions. Use your own judgement for deciding argu
 stretch
 scale
 crop
-border
-frame
+border done
+frame done
 mirror
 text
 shape
