@@ -409,6 +409,17 @@ void textfunc(Picture& img, char word[], int count, int x, int y, int size, int 
         i++;
     }
 }
+
+int showText(char word[], int count) {
+    cout << "Your text: ";
+    int i = 0;
+    while (i < count) {
+        cout << word[i];
+        i++;
+    }
+    cout << endl;
+    return i;
+}
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -452,16 +463,20 @@ int main() {
                 if (is_key_pressed(let) && textCount < 50) {
                     text[textCount] = let;
                     textCount++;
+                    showText(text, textCount);
                 }
                 let++;
             }
 
         if (is_key_pressed(32)) {
             text[textCount] = ' ';
+
             textCount++;
+            showText(text, textCount);
         }
         if (is_key_pressed(259)) {
             textCount--;
+            showText(text, textCount);
         }
 
         if (is_key_pressed(257)) {
