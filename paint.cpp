@@ -420,6 +420,39 @@ int showText(char word[], int count) {
     cout << endl;
     return i;
 }
+
+void crop(Picture& img, int x1, int x2, int y1, int y2) {
+    if (y1 >= img.W || y2 >= img.H) {
+        cout << "click inside the picture " << endl;
+        return;
+    }
+    if (y1 < x1 || y2 < x2) {
+        cout << "learn how to click the coordinates bozo " << endl;
+        return;
+    }
+
+    int width = y1 - x1 + 1;
+    int height = y2 - x2 + 1;
+
+    int y = 0;
+    while (y < height) {
+        int x = 0;
+        while (x < width) {
+            img.pic[y][x][0] = img.pic[x2 + y][x1 + x][0];
+            img.pic[y][x][1] = img.pic[x2 + y][x1 + x][1];
+            img.pic[y][x][2] = img.pic[x2 + y][x1 + x][2];
+            x++;
+        }
+        y++;
+    }
+    img.W = width;
+    img.H = height;
+
+    cout << "image cropped " << endl;
+
+}
+
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -581,6 +614,10 @@ int main() {
         if ( is_key_pressed('D')){
             stretch(img, save, saveOld);
             cout << "image is stretched " << endl ;
+        }
+
+        if (is_key_pressed('K')) {
+            crop(img, PointX[1], PointY[1], PointX[2], PointY[2]);
         }
 
 
