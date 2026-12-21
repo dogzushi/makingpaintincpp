@@ -1,6 +1,7 @@
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
+#include <fstream>
 using namespace std;
 //bscs26040 - ali raza;
 Picture img;
@@ -452,6 +453,72 @@ void crop(Picture& img, int x1, int x2, int y1, int y2) {
 
 }
 
+bool loadBMP(Picture& img) {
+    unsigned char data_header[54]; //ive completely used lab for bmp including. entriely lab and assignments. 
+    int R, C, row_padding, pixel_offset;
+
+    ifstream filein("input.bmp", ios::in | ios::binary);
+    if (!filein) {
+        cout << "input.bmp could not be opened" << endl;
+        return false;
+    }
+
+    filein.read((char*)data_header, 54);
+    if (filein.gcount() < 54) {
+        cout << "header could not be read" << endl;
+        return false;
+    }
+    if (data_header[0] != 'B' || data_header[1] != 'M') {
+        cout << "This is not a BMP file" << endl;
+        return false;
+    }
+    if (data_header[28] != 24) {
+        cout << "Only 24-bit BMP files are supported" << endl;
+        return false;
+    }
+    C = data_header[18] + data_header[19] * 256 + data_header[20] * 65536 + data_header[21] * 16777216;
+    R = data_header[22] + data_header[23] * 256 + data_header[24] * 65536 + data_header[25] * 16777216;
+    pixel_offset = data_header[10] + data_header[11] * 256 + data_header[12] * 65536 + data_header[13] * 16777216;
+    if (pixel_offset != 54) {
+        cout << "Pixel data does not start at byte 54" << endl;
+        return false;
+    }
+    if (R > 1000 || C > 1000) {
+        cout << "Image is " << C << " x " << R << ", but the maximum is 1000 x 1000" << endl;
+        return false;
+    }
+    row_padding = 0;
+    if ((C * 3) % 4 != 0) {
+        row_padding = 4 - ((C * 3) % 4);
+    }
+    cout << "Rows: " << R << " Cols: " << C << " Padding per row: " << row_padding << " bytes" << endl;
+
+    img.W = C;
+    img.H = R;
+    int r = 0;
+    while (r < R) {
+        int y = R - 1 - r;
+        filein.read((char*)img.pic[y], 3 * C);
+        filein.ignore(row_padding);
+
+        int x = 0;
+        while (x < C) {
+            unsigned char blue = img.pic[y][x][0];
+            img.pic[y][x][0] = img.pic[y][x][2];
+            img.pic[y][x][2] = blue;
+            x++;
+        }
+        r++;
+    }
+    if (!filein) {
+        cout << "error reading pixel data" << endl;
+        return false;
+    }
+    filein.close();
+    cout << "input.bmp loaded" << endl;
+    return true;
+}
+
 
 int main() {
     img.W = 1000;
@@ -642,6 +709,11 @@ int main() {
         if (is_key_pressed('K')) {
             crop(img, PointX[1], PointY[1], PointX[2], PointY[2]);
         }
+
+        if (is_key_pressed('W')) {
+            loadBMP(img);
+        }
+
 
 
         if (is_mouse_left_pressed()) {

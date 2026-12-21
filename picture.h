@@ -14,11 +14,11 @@ Must implement the following functions. Use your own judgement for deciding argu
 
 stretch done
 scale done
-crop
+crop done
 border done
 frame done
 mirror done
-text
+text done
 shape
 rectangle hel yeh
 circle hel yeh
