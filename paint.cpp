@@ -3,8 +3,6 @@
 #include <iostream>
 using namespace std;
 //bscs26040 - ali raza;
-
-
 Picture img;
 
 void onlyBrush(Picture& img, int px, int py, int r, int g, int b) {
@@ -305,7 +303,6 @@ void scale(Picture& img, int size) {
     }
 }
 
-
 void stretch(Picture& img, int size, int size2) {
     int width = size;
     int height = size2;
@@ -350,6 +347,68 @@ void stretch(Picture& img, int size, int size2) {
 }
 
 
+int letters[26][7] = {
+    { 14, 17, 17, 31, 17, 17, 17 },
+    { 30, 17, 17, 30, 17, 17, 30 },
+    { 14, 17, 16, 16, 16, 17, 14 },
+    { 30, 17, 17, 17, 17, 17, 30 },
+    { 31, 16, 16, 30, 16, 16, 31 },
+    { 31, 16, 16, 30, 16, 16, 16 },
+    { 14, 17, 16, 23, 17, 17, 14 },
+    { 17, 17, 17, 31, 17, 17, 17 },
+    { 14,  4,  4,  4,  4,  4, 14 },
+    { 7,  2,  2,  2,  2, 18, 12 },
+    { 17, 18, 20, 24, 20, 18, 17 },
+    { 16, 16, 16, 16, 16, 16, 31 },
+    { 17, 27, 21, 21, 17, 17, 17 },
+    { 17, 17, 25, 21, 19, 17, 17 },
+    { 14, 17, 17, 17, 17, 17, 14 },
+    { 30, 17, 17, 30, 16, 16, 16 },
+    { 14, 17, 17, 17, 21, 18, 13 },
+    { 30, 17, 17, 30, 20, 18, 17 },
+    { 15, 16, 16, 14,  1,  1, 30 },
+    { 31,  4,  4,  4,  4,  4,  4 },
+    { 17, 17, 17, 17, 17, 17, 14 },
+    { 17, 17, 17, 17, 17, 10,  4 },
+    { 17, 17, 17, 21, 21, 21, 10 },
+    { 17, 17, 10,  4, 10, 17, 17 },
+    { 17, 17, 10,  4,  4,  4,  4 },
+    { 31,  1,  2,  4,  8, 16, 31 },
+};
+
+void letter(Picture& img, int letter, int x, int y, int size, int r, int g, int b) {
+    int row = 0;
+    while (row < 7) {
+        int num = letters[letter][row];
+        int col = 4;
+        while (col >= 0) {
+            if (num % 2 == 1) {
+                int dy = 0;
+                while (dy < size) {
+                    int dx = 0;
+                    while (dx < size) {
+                        onlyBrush(img, x + col * size + dx, y + row * size + dy, r, g, b);
+                        dx++;
+                    }
+                    dy++;
+                }
+            }
+            num = num / 2;
+            col--;
+        }
+        row++;
+    }
+}
+
+void textfunc(Picture& img, char word[], int count, int x, int y, int size, int r, int g, int b) {
+    int i = 0;
+    while (i < count) {
+        if (word[i] >= 'A' && word[i] <= 'Z') {
+            letter(img, word[i] - 'A', x + i * 6 * size, y, size, r, g, b);
+        }
+        i++;
+    }
+}
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -376,7 +435,43 @@ int main() {
     int save = 5;
     int saveOld = 5;
 
+    char text[50];
+    bool typing = false;
+    int textCount = 0;
+       
     while (display(img, 60)) {
+        if (typing == false && is_key_pressed(258)) {
+            typing = true;
+            textCount = 0;
+            cout << "Welcome to Typing Airlines. Type and press enter to put it on screen " << endl;
+        }
+
+        if (typing == true) {
+            char let = 'A';
+            while (let <= 'Z') {
+                if (is_key_pressed(let) && textCount < 50) {
+                    text[textCount] = let;
+                    textCount++;
+                }
+                let++;
+            }
+
+        if (is_key_pressed(32)) {
+            text[textCount] = ' ';
+            textCount++;
+        }
+        if (is_key_pressed(259)) {
+            textCount--;
+        }
+
+        if (is_key_pressed(257)) {
+            textfunc(img, text, textCount, PointX[2], PointY[2], save, 255, 255, 255);
+            typing = false;
+            cout << "Text drawn" << endl;
+        }
+        continue;
+}
+
         if (is_key_pressed('Q')) {
             close_display();   
         }
@@ -386,17 +481,6 @@ int main() {
             cout << "Well look what you did misterman. ur screen is gray! " << endl;
         };
         
-
-        readNum = read_number(readNum);
-        if (is_key_pressed(257)) {
-            if (readNum > 0) {
-                saveOld = save;
-                save = readNum;
-                cout << "Number set to " << save << endl;
-            }
-            readNum = 0;
-        }
-
         if (is_key_pressed('R')) {
             red(img);
             cout << "blood bath " << endl;
@@ -407,6 +491,15 @@ int main() {
             cout << "did u accidently wear colored sunglasses? " << endl;
         }
 
+        readNum = read_number(readNum);
+        if (is_key_pressed(257)) {
+            if (readNum > 0) {
+                saveOld = save;
+                save = readNum;
+                cout << "Number set to " << save << endl;
+            }
+            readNum = 0;
+        }
       
         if (is_mouse_right_pressed()) {
             Position pos = get_mouse_pos();
@@ -475,13 +568,14 @@ int main() {
             cout << "image is stretched " << endl ;
         }
 
+
         if (is_mouse_left_pressed()) {
             Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
 
-
+     
         
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();
