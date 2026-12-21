@@ -260,6 +260,96 @@ void mirror(Picture& img){
     }
 }
 
+Picture canvas;
+
+void scale(Picture& img, int size) {
+    int width = size;
+    int height = size;
+
+    if (width < 1 || height < 1){
+        cout << "too small " << endl;
+        return;
+    };
+    if (width > 1000 || height > 1000) {
+        cout << "too large " << endl;
+        return;
+    }
+
+    int y = 0;
+    while (y < height) {
+        int x = 0;
+        while (x < width) {
+            int oHeight = y * img.H / height;
+            int oWidth = x * img.W / width;
+            canvas.pic[y][x][0] = img.pic[oHeight][oWidth][0];
+            canvas.pic[y][x][1] = img.pic[oHeight][oWidth][1];
+            canvas.pic[y][x][2] = img.pic[oHeight][oWidth][2];
+            x++;
+        }
+        y++;
+    }
+
+    img.W = width;
+    img.H = height;
+
+   y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = canvas.pic[y][x][0];
+            img.pic[y][x][1] = canvas.pic[y][x][1];
+            img.pic[y][x][2] = canvas.pic[y][x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+
+void stretch(Picture& img, int size, int size2) {
+    int width = size;
+    int height = size2;
+
+    if (width < 1 || height < 1) {
+        cout << "too small " << endl;
+        return;
+    };
+    if (width > 1000 || height > 1000) {
+        cout << "too large " << endl;
+        return;
+    }
+
+    int y = 0;
+    while (y < height) {
+        int x = 0;
+        while (x < width) {
+            int oHeight = y * img.H / height;
+            int oWidth = x * img.W / width;
+            canvas.pic[y][x][0] = img.pic[oHeight][oWidth][0];
+            canvas.pic[y][x][1] = img.pic[oHeight][oWidth][1];
+            canvas.pic[y][x][2] = img.pic[oHeight][oWidth][2];
+            x++;
+        }
+        y++;
+    }
+
+    img.W = width;
+    img.H = height;
+
+    y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = canvas.pic[y][x][0];
+            img.pic[y][x][1] = canvas.pic[y][x][1];
+            img.pic[y][x][2] = canvas.pic[y][x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+
 int main() {
     img.W = 1000;
     img.H = 1000;
@@ -284,6 +374,7 @@ int main() {
 
     int readNum = 0;
     int save = 5;
+    int saveOld = 5;
 
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
@@ -299,7 +390,8 @@ int main() {
         readNum = read_number(readNum);
         if (is_key_pressed(257)) {
             if (readNum > 0) {
-                save= readNum;
+                saveOld = save;
+                save = readNum;
                 cout << "Number set to " << save << endl;
             }
             readNum = 0;
@@ -371,6 +463,16 @@ int main() {
         if (is_key_pressed('M')) {
             mirror(img);
             cout << "the other " << endl;
+        }
+
+        if (is_key_pressed('S')) {
+            scale(img, save);
+            cout << "scaled your image " << endl;
+        }
+
+        if ( is_key_pressed('D')){
+            stretch(img, save, saveOld);
+            cout << "image is stretched " << endl ;
         }
 
         if (is_mouse_left_pressed()) {
