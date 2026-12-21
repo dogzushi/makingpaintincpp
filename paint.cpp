@@ -469,6 +469,10 @@ int main() {
         y++;
     }
 
+    int rnR = 255;
+    int rnG = 0;
+    int rnB = 0;
+
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
@@ -513,12 +517,31 @@ int main() {
         }
 
         if (is_key_pressed(257)) {
-            textfunc(img, text, textCount, PointX[2], PointY[2], save, 255, 255, 255);
+            textfunc(img, text, textCount, PointX[2], PointY[2], save, rnR, rnG, rnB);
             typing = false;
             cout << "Text drawn" << endl;
         }
         continue;
 }
+
+        if (is_key_pressed(290)) {
+            rnR = 255;
+            rnG = 0;
+            rnB = 0;
+            cout << "Colour: red" << endl;
+        }
+        if (is_key_pressed(291)) {
+            rnR = 0;
+            rnG = 255;
+            rnB = 0;
+            cout << "Colour: green" << endl;
+        }
+        if (is_key_pressed(292)) {
+            rnR = 0;
+            rnG = 0;
+            rnB = 255;
+            cout << "Colour: blue" << endl;
+        }
 
         if (is_key_pressed('Q')) {
             close_display();   
@@ -562,22 +585,22 @@ int main() {
         }
      
         if (is_key_pressed('L')) {
-            line(img, PointX[1], PointX[2],PointY[1], PointY[2], 255, 255 , 1);
+            line(img, PointX[1], PointX[2],PointY[1], PointY[2], rnR, rnG, rnB);
             cout << "heres a line, mother of all my shapes  "<< endl; 
         }
 
         if (is_key_pressed('P')) {
-            triangle(img, PointX[0], PointY[0], PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
+            triangle(img, PointX[0], PointY[0], PointX[1], PointY[1], PointX[2], PointY[2], rnR, rnG, rnB);
             cout << "first child of line" << endl;
         }
 
         if (is_key_pressed('O')) {
-            rect(img, PointX[1], PointY[1], PointX[2], PointY[2], 255, 60, 67); 
+            rect(img, PointX[1], PointY[1], PointX[2], PointY[2], rnR, rnG, rnB);
             cout << "second child of line" << endl;
         }
 
         if (is_key_pressed('C')) {
-            circle(img, PointX[1], PointY[1], PointX[2], PointY[2], 0,0,255);
+            circle(img, PointX[1], PointY[1], PointX[2], PointY[2], rnR, rnG, rnB);
             cout << "circle from platonic heaven " <<endl;
         }
 
@@ -587,7 +610,7 @@ int main() {
         }
 
         if (is_key_pressed('H')) {
-            arc(img, PointX[1], PointY[1], PointX[2], PointY[2], 0, 0, 255);
+            arc(img, PointX[1], PointY[1], PointX[2], PointY[2], rnR, rnG, rnB);
             cout << "imperfect circle which is half of its parent " << endl;
         }
 
@@ -639,7 +662,7 @@ int main() {
                 while (dx <= 4) {
                     int px = pos.x + dx;
                     int py = pos.y + dy;
-                    onlyBrush(img, px, py, 0, 240, 2);
+                    onlyBrush(img, px, py,rnR, rnG, rnB);
                     dx++;
                 }
                 dy++;
