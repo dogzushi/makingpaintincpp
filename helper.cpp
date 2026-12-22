@@ -68,7 +68,7 @@ bool display(Picture& img, int fps) {
 
     if (!g_window_open) {
         SetTraceLogLevel(LOG_NONE);   // hide raylib messages (use LOG_WARNING to see warnings)
-        InitWindow(w, h, "Canvas");
+        InitWindow(w, h, "Ali's Canvas");
         SetExitKey(KEY_NULL);            // Esc does not close the window
         g_win_w = w;
         g_win_h = h;

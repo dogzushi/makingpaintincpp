@@ -519,6 +519,29 @@ bool loadBMP(Picture& img) {
     return true;
 }
 
+void shape(Picture& img, int choice, int px[], int py[], int r, int g, int b) {
+    if (choice == 1) {
+        line(img, px[1], px[2], py[1], py[2], r, g, b);
+        cout << "line" << endl;
+    }
+    else if (choice == 2) {
+        rect(img, px[1], py[1], px[2], py[2], r, g, b);
+        cout << "rectangle" << endl;
+    }
+    else if (choice == 3) {
+        triangle(img, px[0], py[0], px[1], py[1], px[2], py[2], r, g, b);
+        cout << "triangle" << endl;
+    }
+    else if (choice == 4) {
+        circle(img, px[1], py[1], px[2], py[2], r, g, b);
+        cout << "circle" << endl;
+    }
+    else if (choice == 5) {
+        arc(img, px[1], py[1], px[2], py[2], r, g, b);
+        cout << "arc" << endl;
+    }
+}
+
 
 int main() {
     img.W = 1000;
@@ -553,6 +576,7 @@ int main() {
     char text[50];
     bool typing = false;
     int textCount = 0;
+    bool menuOpen = false;
        
     while (display(img, 60)) {
         if (typing == false && is_key_pressed(258)) {
@@ -590,6 +614,26 @@ int main() {
         }
         continue;
 }
+
+        if (menuOpen == false && is_key_pressed('H')) {
+            menuOpen = true;
+            cout << "shapes: 1 = line, 2 = rectangle, 3 = triangle, 4 = circle, 5 = arc, Esc = close" << endl;
+        }
+        if (menuOpen == true) {
+            char key = '1';
+            while (key <= '5') {
+                if (is_key_pressed(key)) {
+                    shape(img, key - '0', PointX, PointY, rnR, rnG, rnB);
+                    menuOpen = false;
+                }
+                key++;
+            }
+            if (is_key_pressed(256)) {
+                menuOpen = false;
+                cout << "menu closed" << endl;
+            }
+            continue;
+        }
 
         if (is_key_pressed(290)) {
             rnR = 255;
